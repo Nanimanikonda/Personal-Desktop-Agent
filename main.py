@@ -5,7 +5,7 @@ from langchain.tools import tool
 from langchain.agents import create_agent
 import os,subprocess,shutil
 import pyautogui
-import time,re
+import time,re,ctypes
 from urllib.parse import quote_plus
 from voice import speak,listen
 import random
@@ -228,12 +228,33 @@ while True:
             if not user:
                 continue
             if user.lower().strip(" .!") in ("goodbye jarvis", "good bye jarvis"):
-                speak("Okay boss. Shutting down. See you later!")
+                speak("Goodbye boss. Shutting down. See you later!")
                 quit=True
                 break
             if "deactivate" in user.lower():
                 speak("Going back to standby mode.")
                 history.clear()
+                break
+            if user.lower().strip(" .!") in ("hey jarvis lock pc","hey jarvis lock the pc","lock pc","lock the pc"):
+                speak("Locking the system.")
+                history.clear()
+                ctypes.windll.user32.LockWorkStation()
+                break
+            if user.lower().strip(" .!") in ("unlock system", "unlock the system","unlock pc","unlock the pc"):
+                            speak("Boss, please enter the PIN. I can't enter it myself.")
+                            pyautogui.press('enter')
+                            continue
+            if user.lower().strip(" .!") in ("sleep system", "sleep the system"):
+                speak("Putting the system to sleep.")
+                history.clear()
+                pyautogui.hotkey('win','d')
+                time.sleep(1)
+                pyautogui.hotkey('alt','f4')
+                if focus_window("shut down windows", timeout=5):
+                    pyautogui.press('up')
+                    pyautogui.press('enter')
+                else:
+                    speak("The shut down box did not open.")
                 break
             try:
                 response = agent.invoke(
