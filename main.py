@@ -170,7 +170,7 @@ def write_to_vscode(filename: str, program: str):
     if pyautogui.confirm("Run this code?", buttons=["Yes", "No"]) != "Yes":
         return f"Saved {path} but did not run it."
     focus_window("visual studio code")
-    pyautogui.hotkey('ctrl', 'f5')
+    pyautogui.hotkey('ctrl','f5')
     return f"Saved {path} and pressed Ctrl+F5."
 
 
