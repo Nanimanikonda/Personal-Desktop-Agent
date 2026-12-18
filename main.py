@@ -5,7 +5,8 @@ from langchain.tools import tool
 from langchain.agents import create_agent
 import os,subprocess,shutil
 import pyautogui
-import time,re,ctypes
+import re,ctypes
+from datetime import datetime,time
 from urllib.parse import quote_plus
 from voice import speak,listen
 import random
@@ -31,6 +32,11 @@ def focus_window(name, timeout=10):
                     return True
         time.sleep(0.5)
     return False
+
+@tool
+def get_time():
+    """Get the current date, day of the week and time."""
+    return datetime.now().strftime("%A, %d %B %Y, %I:%M %p")
 
 @tool
 def open_application(app: str) -> str:
@@ -195,7 +201,7 @@ RULES
 5. For simple questions, answer directly without tools.
 6. Reply briefly and clearly."""
 
-tools=[open_application,search_youtube,whatsapp_message,write_to_notepad,search_google,close_applications,calculator,write_to_vscode]
+tools=[open_application,search_youtube,whatsapp_message,write_to_notepad,search_google,close_applications,calculator,write_to_vscode,get_time]
 agent=create_agent(
     model=llm,
     tools=tools,
