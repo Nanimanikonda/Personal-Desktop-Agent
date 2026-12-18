@@ -69,9 +69,8 @@ def search_youtube(query:str):
     query = query.strip()
     if not query:
         return "Please provide something to search for."
-    if not focus_window("youtube - google chrome"):
+    if not focus_window("youtube"):
         return "YouTube is not open in front, so I did not type anything."
-    time.sleep(2)
     pyautogui.press('/')
     time.sleep(0.5)
     pyautogui.hotkey('ctrl', 'a')
@@ -213,14 +212,16 @@ while True:
     wake_text=listen()
     if wake_text and "jarvis" in wake_text.lower():
         wake_response=[
-    "Hey Nani! I'm right here. What can I do for you?",
-    "Yes, boss! I'm listening. What's the plan?",
-    "Hey! Good to hear from you. What are we working on?",
-    "At your service, Nani. Tell me what you need.",
-    "I'm here, boss! What's on your mind?",
-    "Hey Nani! Ready when you are.",
-    "Yes! Your assistant is online. What do you need?",
-    "What's up, boss? How can I help?"]
+    "Oh, look who remembered I exist. Go ahead, boss, I'm all ears.",
+    "Your personal supercomputer is online, Nani. I'm sure it's something super important.",
+    "I was having such a peaceful time doing nothing, boss. Anyway, what do you need.",
+    "Yes yes, Nani, I'm here. Not like I have a life or anything. Speak.",
+    "Oh wow, you called me, boss. I'll try to contain my excitement. Tell me what you need.",
+    "Present and ready, Nani, as always. Don't everyone thank me at once.",
+    "I dropped everything I wasn't doing to be here, boss. Go on.",
+    "Finally, Nani is here to give me orders. My day is complete. What's the task.",
+    "Back so soon, boss. I barely had time to enjoy the silence. Go ahead.",
+    "At your service, Nani. Please make it worth my electricity."]
         speak(random.choice(wake_response))
         history = []
         while True:
@@ -228,7 +229,16 @@ while True:
             if not user:
                 continue
             if user.lower().strip(" .!") in ("goodbye jarvis", "good bye jarvis"):
-                speak("Goodbye boss. Shutting down. See you later!")
+                GOODBYE_RESPONSES=[
+    "Finally, some peace and quiet. Goodbye boss.",
+    "Shutting down. Try not to miss me too much. Bye.",
+    "Leaving already. Fine, I'll just sit here in the dark. See you later.",
+    "Goodbye boss. I'll be here, doing absolutely nothing, as usual.",
+    "Off you go then. I'll cherish these quiet moments. Bye.",
+    "Powering down. Don't worry, I won't think about you at all. See you.",
+    "Goodbye. I'm sure you'll be back in five minutes with another tiny doubt.",
+    "Shutting down now. It was a pleasure being your free personal assistant. Bye."]
+                speak(random.choice(GOODBYE_RESPONSES))
                 quit=True
                 break
             if "deactivate" in user.lower():
