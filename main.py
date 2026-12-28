@@ -303,22 +303,6 @@ while True:
                 else:
                     speak("The shut down box did not open.")
                 break
-            if user.lower().strip(" .!") in ("shut down", "shutdown"):
-                            speak("please click yes to shutdown your pc")
-                            pyautogui.hotkey('win','d')
-                            time.sleep(1)
-                            pyautogui.hotkey('alt','f4')
-                            if focus_window("shut down windows", timeout=5):
-                                confirmation=pyautogui.confirm("Do you want to shut down",buttons=["Yes", "No"])
-                                if confirmation=='Yes':
-                                    speak("you have confirmed to shutdown. i'am shutting down your pc")
-                                    pyautogui.press('enter')
-                                    history.clear()
-                                    break
-                                else:
-                                    speak("Boss you refused to shutdown")
-                            else:
-                                speak("The shut down box did not open.")
             try:
                 response = agent.invoke(
                     {"messages": history + [HumanMessage(content=user)]},
