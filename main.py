@@ -49,7 +49,7 @@ def get_datetime(kind:str="both")->str:
 def open_application(app: str) -> str:
     """Open a supported website, or search the Windows Start menu for an app and open it."""
     app=app.lower().strip()
-    websites={"gmail": "https://mail.google.com","linkedin": "https://www.linkedin.com","leetcode": "https://leetcode.com","github": "https://github.com"}
+    websites={"gmail": "https://mail.google.com","linkedin": "https://www.linkedin.com","leetcode": "https://leetcode.com","github": "https://github.com","personal chrome":"C:\\Users\\manik\\OneDrive\\Desktop\\Nani Chrome.lnk"}
     try:
         if app in websites:
             os.startfile(websites[app])
@@ -175,20 +175,11 @@ def write_to_vscode(program: str):
     program: the complete code."""
     if not focus_window("visual studio code"):
         return "VS Code is not in front."
-    pyautogui.hotkey("ctrl","n")
+    pyautogui.hotkey("ctrl", "n")
     time.sleep(2)
     pyperclip.copy(program)
-    pyautogui.hotkey("ctrl","a")
     pyautogui.hotkey("ctrl","v")
-    pyautogui.hotkey("ctrl","s")
-    time.sleep(1)
-    if pyautogui.confirm(
-        "Run this code?",
-        buttons=["Yes","No"]
-    )!="Yes":
-        speak("Boss! you refused to run this code")
-    pyautogui.hotkey("ctrl", "f5")
-    return "Code pasted, saved and execution requested."
+    return "Please save the file first, then run it."
 
 
 prompt="""You are Jarvis, the voice assistant for Nani (Mahendra) on his Windows PC.
