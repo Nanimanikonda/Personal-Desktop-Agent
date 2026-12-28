@@ -11,6 +11,7 @@ from urllib.parse import quote_plus
 from voice import speak,listen
 import random
 from datetime import datetime
+import pyperclip
 
 
 llm=ChatOllama(model="qwen3.5:4b",temperature=0,keep_alive=-1,num_ctx=8192,reasoning=False)
@@ -169,23 +170,25 @@ def close_applications(app:str):
     return f"Asked {name} to close."
 
 @tool
-def write_to_vscode(filename: str, program: str):
+def write_to_vscode(program: str):
     """Write a Python program in VS Code and run it.
-    filename: short name based on the task, for example 'palindrome'.
     program: the complete code."""
-    path = os.path.join(os.path.expanduser("~"), f"{filename.removesuffix('.py')}.py")
-    open(path, "w").close()
-    subprocess.run([shutil.which("code"), path])
-    time.sleep(3)
     if not focus_window("visual studio code"):
         return "VS Code is not in front."
-    pyautogui.write(program, interval=0.05)
-    pyautogui.hotkey('ctrl', 's')
-    if pyautogui.confirm("Run this code?",buttons=["Yes", "No"]) != "Yes":
-        return f"Saved {path} but did not run it."
-    focus_window("visual studio code")
-    pyautogui.hotkey('ctrl','f5')
-    return f"Saved {path} and pressed Ctrl+F5."
+    pyautogui.hotkey("ctrl","n")
+    time.sleep(2)
+    pyperclip.copy(program)
+    pyautogui.hotkey("ctrl","a")
+    pyautogui.hotkey("ctrl","v")
+    pyautogui.hotkey("ctrl","s")
+    time.sleep(1)
+    if pyautogui.confirm(
+        "Run this code?",
+        buttons=["Yes","No"]
+    )!="Yes":
+        speak("Boss! you refused to run this code")
+    pyautogui.hotkey("ctrl", "f5")
+    return "Code pasted, saved and execution requested."
 
 
 prompt="""You are Jarvis, the voice assistant for Nani (Mahendra) on his Windows PC.
@@ -202,7 +205,7 @@ search_google(query): only if Nani says "search" or "google". Needs chrome open.
 write_to_notepad(data): add text. Needs notepad open.
 calculator(expression): calculate. Needs calculator open.
 whatsapp_message(name, message): send a message. Opens WhatsApp itself.
-write_to_vscode(filename, program): write and run Python. Opens VS Code itself.
+write_to_vscode(filename, program): paste and run Python. Opens VS Code itself.
 get_datetime(kind): "time", "date" or "both"
 # STEPS
 1. Follow Nani's order. Call ONE tool, read the result, then continue.
