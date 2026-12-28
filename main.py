@@ -7,7 +7,6 @@ import os,subprocess,shutil
 import pyautogui
 import re,ctypes
 import time
-from urllib.parse import quote_plus
 from voice import speak,listen
 import random
 from datetime import datetime
