@@ -190,12 +190,12 @@ prompt="""You are Jarvis, the voice assistant for Nani (Mahendra) on his Windows
 # TOOLS
 open_application(app): open a website (gmail, linkedin, leetcode, github) or an app (youtube, chrome, notepad, calculator, whatsapp, vscode, file explorer, others installed)
 close_applications(app): ONLY whatsapp, notepad, vscode, chrome, calculator, file explorer
-search_youtube(query): play a video or song. Needs youtube open.
+search_youtube(query): play a video or song. Opens YouTube itself.
 search_google(query): only if Nani says "search" or "google". Needs chrome open.
 write_to_notepad(data): add text. Needs notepad open.
 calculator(expression): calculate. Needs calculator open.
 whatsapp_message(name, message): send a message. Opens WhatsApp itself.
-write_to_vscode(filename, program): paste and run Python. Opens VS Code itself.
+write_to_vscode(filename, program): type Python into VS Code and save it. Does not run it.
 get_datetime(kind): "time", "date" or "both"
 # STEPS
 1. Follow Nani's order. Call ONE tool, read the result, then continue.
@@ -224,7 +224,7 @@ get_datetime(kind): "time", "date" or "both"
 # EXAMPLES
 "hi" -> no tool -> "Hi Nani, how can I help?"
 "how do I open notepad" -> no tool -> "Press the Windows key, type Notepad and press Enter, Nani."
-"play believer" -> open_application("youtube"), search_youtube("believer") -> "Playing Believer, Nani."
+"play believer" -> search_youtube("believer") -> "Playing Believer, Nani."
 "search google for python" -> open_application("chrome"), search_google("python") -> "I searched Google for python, Nani."
 "calculate 45 plus 20" -> open_application("calculator"), calculator("45+20") -> "The answer is on your calculator, Nani."
 "send a message to Ravi" -> no tool -> "What message should I send to Ravi, Nani?"
@@ -247,17 +247,7 @@ quit=False
 while True:
     wake_text=listen()
     if wake_text and "jarvis" in wake_text.lower():
-        wake_response=[
-    "Oh, look who remembered I exist. Go ahead, boss, I'm all ears.",
-    "Your personal supercomputer is online, Nani. I'm sure it's something super important.",
-    "I was having such a peaceful time doing nothing, boss. Anyway, what do you need.",
-    "Yes yes, Nani, I'm here. Not like I have a life or anything. Speak.",
-    "Oh wow, you called me, boss. I'll try to contain my excitement. Tell me what you need.",
-    "Present and ready, Nani, as always. Don't everyone thank me at once.",
-    "I dropped everything I wasn't doing to be here, boss. Go on.",
-    "Finally, Nani is here to give me orders. My day is complete. What's the task.",
-    "Back so soon, boss. I barely had time to enjoy the silence. Go ahead.",
-    "At your service, Nani. Please make it worth my electricity."]
+        wake_response=["Yes, Nani?","Ready, boss.","I'm listening.","What's up, Nani?","Go ahead, boss.","Right here, Nani.","At your service.","Tell me, boss."]
         speak(random.choice(wake_response))
         history = []
         while True:
@@ -265,15 +255,7 @@ while True:
             if not user:
                 continue
             if user.lower().strip(" .!") in ("goodbye jarvis", "good bye jarvis"):
-                GOODBYE_RESPONSES=[
-    "Finally, some peace and quiet. Goodbye boss.",
-    "Shutting down. Try not to miss me too much. Bye.",
-    "Leaving already. Fine, I'll just sit here in the dark. See you later.",
-    "Goodbye boss. I'll be here, doing absolutely nothing, as usual.",
-    "Off you go then. I'll cherish these quiet moments. Bye.",
-    "Powering down. Don't worry, I won't think about you at all. See you.",
-    "Goodbye. I'm sure you'll be back in five minutes with another tiny doubt.",
-    "Shutting down now. It was a pleasure being your free personal assistant. Bye."]
+                GOODBYE_RESPONSES=["Goodbye, Nani.","See you soon, boss.","Bye, Nani. Take care.","Signing off, boss.","Catch you later, Nani."]
                 speak(random.choice(GOODBYE_RESPONSES))
                 quit=True
                 break
